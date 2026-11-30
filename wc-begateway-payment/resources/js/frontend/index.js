@@ -1,4 +1,6 @@
 
+/* @jsxRuntime classic */
+import * as React from 'react';
 import { sprintf, __ } from '@wordpress/i18n';
 import { registerPaymentMethod } from '@woocommerce/blocks-registry';
 import { decodeEntities } from '@wordpress/html-entities';

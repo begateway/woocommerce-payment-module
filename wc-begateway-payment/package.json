@@ -1,18 +1,19 @@
 {
 	"name": "woocommerce-gateway-begateway",
 	"title": "WooCommerce BeGateway Payments",
-	"version": "3.1.5",
+	"version": "3.2.0",
 	"author": "WooCommerce",
 	"license": "GPL-3.0+",
 	"keywords": [],
 	"engines": {
-		"node": ">=6.9.4",
-		"npm": ">=1.1.0"
+		"node": "^22.23.4 || ^24.22.2 || >=26.12.1",
+		"npm": ">=10.9.0"
 	},
 	"devDependencies": {
-		"@woocommerce/dependency-extraction-webpack-plugin": "^1.7.0",
-		"@wordpress/scripts": "^26.18.0",
-		"cross-env": "6.0.3"
+		"@wordpress/dependency-extraction-webpack-plugin": "^7.0.0",
+		"@wordpress/scripts": "^37.0.0",
+		"cross-env": "^10.1.0",
+		"react": "^19.3.1"
 	},
 	"scripts": {
 		"start": "wp-scripts start",
@@ -21,6 +22,20 @@
 		"i18n:build": "npm run i18n:pot && ./bin/build_i18n.sh",
 		"i18n:pot": "php -d xdebug.max_nesting_level=512 $(which wp) i18n make-pot --exclude=\"node_modules/,languages/,assets/\" --headers='{\"Report-Msgid-Bugs-To\":\"https://wordpress.org/support/plugin/wc-begateway-payment/\", \"Language-Team\":\"admin@ecomcharge.com\", \"Last-Translator\":\"admin@ecomcharge.com\"}' . languages/wc-begateway-payment.pot",
 		"i18n:json": "$(which wp) i18n make-json languages --no-purge",
-		"check-engines": "wp-scripts check-engines"
+		"check-engines": "wp-scripts check-engines",
+		"test:build": "node ../tests/blocks-build.cjs",
+		"test:tooling": "node ../tests/build-tooling.cjs"
+	},
+	"overrides": {
+		"copy-webpack-plugin": {
+			"serialize-javascript": "^7.1.4"
+		},
+		"markdownlint-cli": {
+			"js-yaml": "^5.5.0",
+			"smol-toml": "^1.9.1"
+		},
+		"micromark-extension-math": {
+			"katex": "^0.18.2"
+		}
 	}
 }

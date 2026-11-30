@@ -1,5 +1,5 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
-const WooCommerceDependencyExtractionWebpackPlugin = require('@woocommerce/dependency-extraction-webpack-plugin');
+const DependencyExtractionWebpackPlugin = require('@wordpress/dependency-extraction-webpack-plugin');
 const path = require('path');
 
 const wcDepMap = {
@@ -39,7 +39,7 @@ module.exports = {
 			(plugin) =>
 				plugin.constructor.name !== 'DependencyExtractionWebpackPlugin'
 		),
-		new WooCommerceDependencyExtractionWebpackPlugin({
+		new DependencyExtractionWebpackPlugin({
 			requestToExternal,
 			requestToHandle
 		})

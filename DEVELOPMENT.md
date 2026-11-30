@@ -8,6 +8,32 @@ docker-compose up -d
 
 WordPress is available at http://localhost:80
 
+## Frontend build and dependency security
+
+Use a patched supported Node.js release: 22.23.4+, 24.22.2+, or 26.12.1+
+(within the major versions allowed by `package.json`), and npm 10.9+.
+The Docker image defaults to Node.js 22; rebuild existing images after updating.
+An old local `.nvmrc` may select an unsupported version; use `nvm use 22.23.4`
+or a newer supported release explicitly.
+
+```bash
+cd wc-begateway-payment
+npm ci
+npm run check-engines
+npm run build # also requires PHP and WP-CLI with the i18n commands
+npm run test:build
+npm run test:tooling
+npm audit
+npm audit --omit=dev
+```
+
+The build regression test checks the generated checkout bundle and its PHP
+dependency manifest without adding test dependencies. WooCommerce globals are
+mapped explicitly in `webpack.config.js` using the WordPress extraction plugin.
+See [the dependency security report](tests/README.md#dependency-security-audit-2026-10-29) for the audit
+scope, package changes, and any remaining upstream advisories. Do not use
+`npm audit fix --force` without checking build compatibility.
+
 ## Making the site accessible for webhooks
 
 Use localtunnel to expose the local site to the internet so that BeGateway can send webhook notifications:

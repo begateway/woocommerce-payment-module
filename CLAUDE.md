@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 WooCommerce payment gateway plugin for BeGateway payment processor. Supports card payments (Visa/Mastercard), Halva installment cards, and ERIP (Belarusian electronic invoicing). Optionally supports WooCommerce Subscriptions for recurring payments via card tokenization.
 
-**Current version:** 3.1.5 (defined in both `wc-begateway-payment/wc-begateway.php` header and `WC_BeGateway::$version`)
+**Current version:** 3.2.0 (defined in both `wc-begateway-payment/wc-begateway.php` header and `WC_BeGateway::$version`)
 
 ## Build & Package
 
@@ -30,7 +30,7 @@ docker-compose up
 # WP credentials: see docker-compose.yml (DB: root/root)
 ```
 
-The Dockerfile installs WP-CLI and Node.js 16 inside the container. WP-CLI is available as `wp` for admin tasks.
+The Dockerfile installs WP-CLI and Node.js 22 inside the container. Use a current patched release (at least 22.23.4) for frontend builds. WP-CLI is available as `wp` for admin tasks.
 
 ## Translation Workflow
 
