@@ -1,7 +1,7 @@
 {
 	"name": "woocommerce-gateway-begateway",
 	"title": "WooCommerce BeGateway Payments",
-	"version": "3.2.0",
+	"version": "3.2.1",
 	"author": "WooCommerce",
 	"license": "GPL-3.0+",
 	"keywords": [],

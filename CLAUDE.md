@@ -6,18 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 WooCommerce payment gateway plugin for BeGateway payment processor. Supports card payments (Visa/Mastercard), Halva installment cards, and ERIP (Belarusian electronic invoicing). Optionally supports WooCommerce Subscriptions for recurring payments via card tokenization.
 
-**Current version:** 3.2.0 (defined in both `wc-begateway-payment/wc-begateway.php` header and `WC_BeGateway::$version`)
+**Current version:** 3.2.1 (defined in both `wc-begateway-payment/wc-begateway.php` header and `WC_BeGateway::$version`)
 
 ## Build & Package
 
 ```bash
-# Build the distributable zip (the only Make target)
-make
+# Validate packaging using temporary runner-only archives
+python3 tests/release-packaging.py
 
-# This creates wc-begateway-payment.zip excluding tests, examples, git files
+# Prepare filtered plugin files for WordPress SVN (no ZIP)
+bash bin/prepare-plugin.sh
 ```
 
-There are no PHP tests, linters, or CI pipelines in this repository.
+There is no Makefile or checked-in release ZIP. Both workflows use the same
+filtered staging directory; only the GitHub release workflow creates a ZIP,
+in the runner's temporary directory. See DEVELOPMENT.md for packaging rules
+and tests/README.md for payment/refund and browser verification.
 
 ## Local Development Environment
 

@@ -1,5 +1,27 @@
 # Refund verification
 
+## Release packaging regression checks
+
+Run `python3 tests/release-packaging.py` from the repository root. This requires
+Bash, Python 3, rsync and zip; it does not contact GitHub or WordPress.org.
+There is no Makefile or ZIP artifact in the project. Local staging via
+`bash bin/prepare-plugin.sh` creates only the filtered SVN/plugin directory.
+
+The tests build disposable fixtures with root/nested agent files, test suites,
+node_modules and future vendor test directories. They execute the actual ZIP
+commands extracted from the GitHub release workflow, using a temporary
+RUNNER_TEMP outside the fixture checkout. The runner ZIP and unfiltered SVN-copy
+dry run must preserve identical allowed files, including autoloading, compiled
+frontend assets and locale catalogs. Tests also cover stale files/archives,
+future ignore rules, required runtime files, safe links and workflow wiring.
+
+All six tests pass. Both workflows share tests and staging; only the release
+workflow builds its artifact, outside the project directory. The actual staged
+payload still preserves all 80 previously verified runtime files byte-for-byte.
+Historical ZIP-install/sandbox reports below remain records of those tests, not
+instructions to keep or generate a ZIP in the repository. No release/SVN
+publication was performed during this verification.
+
 > **Later verification (2026-11-28):** successful and declined payments now have
 > verified, direct public-tunnel gateway callbacks and corresponding order-status
 > transitions. See [the public-tunnel results](#public-tunnel-sandbox-payments-2026-11-28).
