@@ -3,7 +3,7 @@ Contributors: begateway
 Author URI: https://begateway.com
 Requires at least: 4.7
 Tested up to: 6.4
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -108,6 +108,10 @@ Use [the guide](https://docs.woocommerce.com/document/testing-subscription-renew
 2. Setup step 2 - Configure plugin.
 
 == Changelog ==
+
+= 3.2.1 =
+* Fix - Exclude development files and tests from GitHub releases and WordPress.org SVN deployments
+* Dev - Remove the Makefile and checked-in ZIP; create release archives only in GitHub Actions
 
 = 3.2.0 =
 * Security - Update frontend build dependencies to address development-tool advisories

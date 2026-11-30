@@ -8,6 +8,37 @@ docker-compose up -d
 
 WordPress is available at http://localhost:80
 
+## Release packaging and WordPress.org SVN payload
+
+There is no Makefile or checked-in ZIP. To validate exclusions and prepare only
+filtered plugin files locally:
+
+```bash
+python3 tests/release-packaging.py
+bash bin/prepare-plugin.sh
+```
+
+The staging command requires Bash and rsync and writes only
+`dist/wc-begateway-payment/`; it does not create an archive. Packaging regression
+tests additionally require Python 3 and zip; they simulate the release workflow's
+ZIP step in temporary directories outside the checkout.
+
+Both tag workflows test and prepare the same filtered directory using
+`.distignore`. The GitHub release workflow alone creates its ZIP in
+`RUNNER_TEMP` and uploads it from there. SVN deployment consumes the filtered
+`dist/wc-begateway-payment` directory directly, without building a release ZIP.
+
+Only plugin files enter the stage, so future repository-root development files
+cannot leak into releases. Unanchored rules such as `CLAUDE.md`, `tests/`,
+`test/` and `node_modules/` also exclude nested development files. Add future
+rules to `.distignore`, not separate workflow-specific lists. Stale staged files
+are removed, external source symlinks skipped and symlinked output rejected.
+
+The SVN staging step is necessary because the deploy action
+[ignores .distignore when BUILD_DIR is set](https://github.com/10up/action-wordpress-plugin-deploy#optional-environment-variables).
+WordPress.org screenshots/icons still come separately from `.wordpress-org`.
+Previously published release assets and SVN tags are not rewritten.
+
 ## Frontend build and dependency security
 
 Use a patched supported Node.js release: 22.23.4+, 24.22.2+, or 26.12.1+

@@ -29,3 +29,5 @@ docker/src/languages
 *.po~
 .omc
 .nvmrc
+/dist/
+/*.zip

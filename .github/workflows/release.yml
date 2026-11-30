@@ -10,15 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@master
-    - name: Make release archive
-      uses: thedoctor0/zip-release@0.7.1
-      with:
-        type: 'zip'
-        filename: 'wc-begateway-payment.zip'
-        exclusions: '*.git* docker* LICENSE* Makefile DEVELOPMENT* composer* README* *.zip /*docker/* /*.wordpress-org/* .distignore Dockerfile /doc/* '
+    - name: Validate release contents
+      run: python3 tests/release-packaging.py
+    - name: Prepare filtered plugin files
+      run: bash bin/prepare-plugin.sh
+    - name: Create release ZIP
+      working-directory: dist
+      run: |
+        : "${RUNNER_TEMP:?Runner temporary directory is required}"
+        rm -f "$RUNNER_TEMP/wc-begateway-payment.zip"
+        zip -qr "$RUNNER_TEMP/wc-begateway-payment.zip" wc-begateway-payment
 
     - name: Upload Release
       uses: ncipollo/release-action@v1.12.0
       with:
-        artifacts: "wc-begateway-payment.zip"
+        artifacts: ${{ runner.temp }}/wc-begateway-payment.zip
         token: ${{ secrets.GITHUB_TOKEN }}

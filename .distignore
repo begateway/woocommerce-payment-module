@@ -13,3 +13,21 @@
 /docker-compose.yml
 /wc-begateway-payment.zip
 /LICENSE.md
+/bin/prepare-plugin.sh
+/dist
+
+# Development-only files: unanchored patterns apply at every depth.
+CLAUDE.md
+AGENTS.md
+tests/
+test/
+examples/
+node_modules/
+.git/
+.github/
+.claude/
+.codex/
+.omx/
+.omc/
+.DS_Store
+*.po~
